@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist);
+  --font-serif: var(--font-instrument-serif);
+}
+
+html {
+  background: radial-gradient(120% 90% at 50% 20%, #e6ecf2 0%, #dbe3eb 55%, #cdd7e0 100%) #dbe3eb;
+}
+
+body {
+  color: #1c2530;
+  font-family: var(--font-geist), system-ui, sans-serif;
+}
+
+/*
+ * Entradas animam só transform e opacity: rodam no compositor da GPU
+ * e ficam lisas mesmo enquanto o Three.js inicializa na thread principal.
+ */
+
+/* título: cada letra sobe de dentro de uma máscara */
+@keyframes letter-in {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.6em, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* easter egg do título; Comic Neue é a reserva para celulares sem Comic Sans */
+.font-comic {
+  font-family: "Comic Sans MS", "Comic Sans", var(--font-comic-neue), cursive;
+}
+
+.letter-mask {
+  display: inline-block;
+  overflow: hidden;
+  /* folga para não cortar a base das letras serifadas */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.letter {
+  display: inline-block;
+  animation: letter-in 1s cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
